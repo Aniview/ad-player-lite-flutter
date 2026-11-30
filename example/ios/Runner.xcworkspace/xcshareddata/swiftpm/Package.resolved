@@ -5,8 +5,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/Aniview/ad-player-lite-ios-spm.git",
       "state" : {
-        "revision" : "e0f85257f83a3c35872923a692880984920965d1",
-        "version" : "1.15.0"
+        "revision" : "4cbf9e025cae79f16820104e93344f768e7254a3",
+        "version" : "1.16.0"
       }
     },
     {
@@ -21,7 +21,7 @@
     {
       "identity" : "omsdk-ios-spm",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/Aniview/omsdk-ios-spm",
+      "location" : "https://github.com/Aniview/omsdk-ios-spm.git",
       "state" : {
         "revision" : "b8954bfbc3f5a22ac2ed154fc4d0b2549d822107",
         "version" : "1.0.2"
