@@ -1,3 +1,6 @@
+## 1.5.1
+- fix(iOS): interstitial `onDismissListener` now fires when the interstitial is dismissed, so `dispose()` releases it
+
 ## 1.5.0
 - feature: `AdPlayer.getTag` takes an optional `macros` map (`Map<String, String>`) that is passed to the native SDKs
 - feature: `AdPlayer.getTag` takes an optional `domain` that is used to load the player and sent with ad requests on both platforms

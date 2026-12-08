@@ -205,7 +205,12 @@ class _AdContent extends HookWidget {
                 showCloseButtonAfterAdDuration: true,
                 noAdTimeout: Duration(seconds: 5),
                 stalledVideoTimeout: Duration(seconds: 10),
-                onDismissListener: (e) => e.dispose(),
+                onDismissListener: (e) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text("Interstitial dismissed, disposed ${e.id}")),
+                  );
+                  e.dispose();
+                },
               );
               final controller = await tag.newInterstitialController(config: config);
               controller.launchInterstitial();
