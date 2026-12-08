@@ -6,6 +6,9 @@ final class AdPlayerTagMethodHandler {
     private var messenger: FlutterBinaryMessenger?
     private var controller: AdPlayerController?
     private var channel: FlutterMethodChannel?
+    // Callbacks to Dart controllers (e.g. onInterstitialDismissed) go on the
+    // AdPlayerController channel, where AdPlayerController routes them by id.
+    private var controllerChannel: FlutterMethodChannel?
     
     // MARK: - Registration
     func registerChannel(
@@ -19,6 +22,7 @@ final class AdPlayerTagMethodHandler {
         channel?.setMethodCallHandler { [weak self] call, result in
             self?.handle(call, result: result)
         }
+        controllerChannel = FlutterMethodChannel(name: "com.adservrs.adplayer.lite/AdPlayerController", binaryMessenger: messenger)
     }
     
     // MARK: - Handle method calls through channel
@@ -71,7 +75,7 @@ final class AdPlayerTagMethodHandler {
         var controllerId: String?
         let controller = tag.newInterstitialController(configuration: mapConfig(params)) { [weak self] in
             if let id = controllerId {
-                self?.channel?.invokeMethod("onInterstitialDismissed", arguments: ["id": id])
+                self?.controllerChannel?.invokeMethod("onInterstitialDismissed", arguments: ["id": id])
             }
         }
         controllerId = registry.addController(.interstitial(controller))
