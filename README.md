@@ -101,6 +101,16 @@ On Android, make sure the desugaring library is configured (see [Android config]
     final controller = await tag.newInReadController(); 
     ```
 
+   Optionally, pass macros for this player only (e.g. article ID or position). They override the tag macros with the same name:
+    ```dart
+    final controller = await tag.newInReadController(
+      macros: {
+        "MACRO_NAME": "value",
+      },
+    );
+    ```
+   \* `newInterstitialController()` takes the same `macros` parameter.
+
 5. Add a widget to the tree:
     ```dart
     Widget build(Context context) {

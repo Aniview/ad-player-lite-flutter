@@ -89,6 +89,14 @@ internal fun AdPlayerEvent.toFlutterValue() = when (this) {
         "name" to "AdErrorLimit",
     )
 
+    is AdPlayerEvent.ContentCanPlay -> mapOf(
+        "name" to "ContentCanPlay",
+    )
+
+    is AdPlayerEvent.ContentLoadedMetadata -> mapOf(
+        "name" to "ContentLoadedMetadata",
+    )
+
     is AdPlayerEvent.ContentPaused -> mapOf(
         "name" to "ContentPaused",
     )

@@ -96,7 +96,10 @@ class _AdContent extends HookWidget {
     }
 
     final controllerFuture = useMemoized(
-      () => tag.newInReadController(preLoader: usePreLoader ? _preLoader : null),
+      () => tag.newInReadController(
+        preLoader: usePreLoader ? _preLoader : null,
+        macros: const {"test_player_macro": "in_read"},
+      ),
       [tag],
     );
     final controller = useFuture(controllerFuture).data;
@@ -212,7 +215,10 @@ class _AdContent extends HookWidget {
                   e.dispose();
                 },
               );
-              final controller = await tag.newInterstitialController(config: config);
+              final controller = await tag.newInterstitialController(
+                config: config,
+                macros: const {"test_player_macro": "interstitial"},
+              );
               controller.launchInterstitial();
             },
             child: const Text("Show interstitial ads"),

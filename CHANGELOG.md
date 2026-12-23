@@ -1,3 +1,8 @@
+## 1.6.0
+- feature: `newInReadController` and `newInterstitialController` take an optional `macros` map (`Map<String, String>`) that is sent with the ad requests of that player only and overrides tag macros with the same key
+- iOS: updated `ad-player-lite-ios-spm` to 1.17.0 (fixes the `d44` timezone macro and pre-loader removal once content is available)
+- Android: updated `com.adservrs:ad-player-lite` to 4.11.0
+
 ## 1.5.1+1
 - fix(iOS): the plugin now builds on Flutter versions before 3.41 (e.g. 3.38). The `FlutterFramework` Swift package dependency is added only when Flutter generates it (3.41+)
 - example: pinned `app_tracking_transparency` to 2.0.6+1, because 2.0.7+ needs Flutter 3.41+ to build on iOS
