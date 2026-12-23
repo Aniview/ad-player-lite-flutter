@@ -12,7 +12,7 @@ let flutterFrameworkPath = URL(fileURLWithPath: #filePath)
 let hasFlutterFramework = FileManager.default.fileExists(atPath: flutterFrameworkPath)
 
 var packageDependencies: [Package.Dependency] = [
-    .package(url: "https://github.com/Aniview/ad-player-lite-ios-spm.git", from: "1.16.0"),
+    .package(url: "https://github.com/Aniview/ad-player-lite-ios-spm.git", from: "1.17.0"),
     .package(url: "https://github.com/Aniview/display-ads-ios-spm.git", from: "1.4.0"),
 ]
 

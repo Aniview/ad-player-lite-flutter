@@ -53,5 +53,5 @@ kotlin {
 }
 
 dependencies {
-    implementation("com.adservrs:ad-player-lite:4.8.0")
+    implementation("com.adservrs:ad-player-lite:4.11.0")
 }
