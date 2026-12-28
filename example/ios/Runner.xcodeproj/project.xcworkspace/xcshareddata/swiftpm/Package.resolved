@@ -5,8 +5,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/Aniview/ad-player-lite-ios-spm.git",
       "state" : {
-        "revision" : "4cbf9e025cae79f16820104e93344f768e7254a3",
-        "version" : "1.16.0"
+        "revision" : "82f01aebb4573343d0226b10873a6cb879674428",
+        "version" : "1.17.0"
       }
     },
     {

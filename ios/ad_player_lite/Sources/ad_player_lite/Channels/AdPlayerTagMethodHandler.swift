@@ -51,8 +51,10 @@ final class AdPlayerTagMethodHandler {
             return
         }
         let preLoader = mapPreLoader(params["preLoader"] as? [String: Any])
+        let macros = params["macros"] as? [String: String] ?? [:]
         let controller = tag.newInReadController { config in
             config.preLoader = preLoader
+            config.macros = macros
         }
         let controllerId = registry.addController(.inRead(controller))
         result(controllerId)
@@ -72,8 +74,14 @@ final class AdPlayerTagMethodHandler {
             return
         }
         
+        var controllerConfiguration = AdPlayerControllerConfiguration()
+        controllerConfiguration.macros = params["macros"] as? [String: String] ?? [:]
+        
         var controllerId: String?
-        let controller = tag.newInterstitialController(configuration: mapConfig(params)) { [weak self] in
+        let controller = tag.newInterstitialController(
+            configuration: mapConfig(params),
+            controllerConfiguration: controllerConfiguration
+        ) { [weak self] in
             if let id = controllerId {
                 self?.controllerChannel?.invokeMethod("onInterstitialDismissed", arguments: ["id": id])
             }

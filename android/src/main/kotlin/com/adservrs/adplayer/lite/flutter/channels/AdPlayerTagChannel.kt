@@ -53,10 +53,14 @@ internal class AdPlayerTagChannel(
         }
 
         val preLoader = (arguments["preLoader"] as? Map<*, *>)?.let(::mapPreLoader)
+        val playerMacros = mapMacros(arguments["macros"])
 
         val tag = registry.getTag(id)
         val controllerId = registry.addController {
-            tag.newInReadController { config -> config.preLoader = preLoader }
+            tag.newInReadController { config ->
+                config.preLoader = preLoader
+                config.macros = playerMacros
+            }
         }
 
         result.success(controllerId)
@@ -72,10 +76,12 @@ internal class AdPlayerTagChannel(
         val config = checkNotNull(arguments["config"] as? Map<*, *>) {
             "config is not a Map"
         }
+        val playerMacros = mapMacros(arguments["macros"])
 
         val tag = registry.getTag(id)
         val controllerId = registry.addController { controllerId ->
             tag.newInterstitialController {
+                it.macros = playerMacros
                 it.dismissOnBack = config["dismissOnBack"] as? Boolean
                 it.showCloseButtonAfterAdDuration = config["showCloseButtonAfterAdDuration"] as? Boolean
                 it.noAdTimeout = (config["noAdTimeout"] as? Number)?.toLong()?.milliseconds
@@ -86,6 +92,15 @@ internal class AdPlayerTagChannel(
             }
         }
         result.success(controllerId)
+    }
+
+    private fun mapMacros(value: Any?): Map<String, String> {
+        return (value as? Map<*, *>)
+            ?.mapNotNull { (key, value) ->
+                if (key is String && value is String) key to value else null
+            }
+            ?.toMap()
+            .orEmpty()
     }
 
     private fun mapPreLoader(map: Map<*, *>): AdPlayerPreLoader? {

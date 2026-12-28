@@ -19,24 +19,39 @@ class AdPlayerTag {
   /// Creates a new in-read controller.
   /// [preLoader] is shown in the placement until the player starts playing.
   ///
+  /// [macros] are optional custom key/value pairs sent with the ad requests of this
+  /// player only (e.g. article ID or position). They override the tag macros passed
+  /// to `AdPlayer.getTag` with the same key.
+  ///
   Future<AdPlayerInReadController> newInReadController({
     AdPlayerPreLoader? preLoader,
+    Map<String, String> macros = const {},
   }) async {
     final controllerId = await _channel.invokeMethod("newInReadController", {
       "id": id,
       "preLoader": preLoader?.toNative(),
+      "macros": macros,
     });
 
     return AdPlayerInReadController(controllerId as String);
   }
 
+  ///
+  /// Creates a new interstitial controller.
+  ///
+  /// [macros] are optional custom key/value pairs sent with the ad requests of this
+  /// interstitial only. They override the tag macros passed to `AdPlayer.getTag`
+  /// with the same key.
+  ///
   Future<AdPlayerInterstitialController> newInterstitialController({
     AdPlayerInterstitialConfig config = const AdPlayerInterstitialConfig(),
+    Map<String, String> macros = const {},
   }) async {
     final controllerId =
         await _channel.invokeMethod("newInterstitialController", {
       "id": id,
       "config": config.toNative(),
+      "macros": macros,
     });
 
     return AdPlayerInterstitialController(controllerId as String, config);
